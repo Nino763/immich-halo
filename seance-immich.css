@@ -1,6 +1,5 @@
 /* =====================================================================
    SÉANCE pour Immich 2.1
-   Adaptation du thème Jellyfin « Séance » (github.com/Nino763/jellyfin-seance)
    Testé avec l'interface web d'Immich 4.0.1. Aucune police ni image externe.
 
    Installation : Administration > Paramètres > Paramètres du thème >
@@ -23,7 +22,7 @@
    1. RÉGLAGES - tout ce qui est fait pour être modifié
    ===================================================================== */
 :root {
-    /* Couleurs, identiques au thème Jellyfin */
+    /* Couleurs */
     --s-bg: #000;
     --s-surface: #1c1c1e;
     --s-surface-raised: #2c2c2e;
@@ -517,7 +516,7 @@ html.dark {
     --tw-ring-color: var(--s-link);
 }
 
-/* Interrupteurs verts, comme dans Jellyfin */
+/* Interrupteurs verts */
 .dark [data-switch-root][data-state="checked"]:not([data-disabled]) {
     background-color: var(--s-positive);
 }

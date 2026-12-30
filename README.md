@@ -18,9 +18,9 @@ A cinematic dark theme for the Immich web interface, with a floating frosted-gla
 
 ### Option 2: load it from GitHub
 
-Immich 4 blocks external stylesheets by default, so it needs a policy file first. `immich-helmet.json` is the default policy of Immich 4.0.1, plus the `Nino763` repositories on jsDelivr.
+Immich 4 blocks external stylesheets by default, so it needs a policy file first. `immich-helmet.json` is the default policy of Immich 4.0.1, plus this repository on jsDelivr.
 
-1. Put `immich-helmet.json` next to your `docker-compose.yml`, then add this to the `immich-server` service, keeping your existing lines:
+1. Put `immich-helmet.json` next to `docker-compose.yml`, then add this to the `immich-server` service, keeping the existing lines:
 
    ```yaml
    environment:
@@ -44,7 +44,7 @@ Variables can be overridden below the `@import` line, or edited at the top of th
 
 ```css
 :root {
-    --s-name: "My photos";
+    --s-name: "Photos";
     --s-radius-photo: 0px;
 }
 ```
@@ -60,7 +60,7 @@ Variables can be overridden below the `@import` line, or edited at the top of th
 | `--s-photo-zoom` | Zoom on hover (`1` for none) | `1.04` |
 | `--s-blur` | Frosted glass strength (`0px` for slow devices) | `28px` |
 
-To use one of your photos as the background, open it in Immich and copy the ID at the end of the address:
+To use a photo from the library as the background, open it in Immich and copy the ID at the end of the address:
 
 ```css
 --s-backdrop: url("/api/assets/PHOTO_ID/thumbnail?size=preview");

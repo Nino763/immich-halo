@@ -1,37 +1,70 @@
+/* =====================================================================
+   SÉANCE for Immich 2.1
+   Tested with the Immich 4.0.1 web interface. No external fonts or images.
+
+   Installation: Administration > Settings > Theme Settings > Custom CSS.
+                 Paste this WHOLE file, save, then reload with
+                 Ctrl+Shift+R.
+   The theme applies to Immich's dark mode. Light mode keeps its original
+   look, and the mobile app does not use this CSS.
+
+   CONTENTS
+     1. Settings              6. Albums and cards
+     2. Immich colors         7. Buttons, fields, switches
+     3. Base                  8. Menus and dialogs
+     4. Top bar               9. Photo viewer
+        and sidebar          10. Sign-in and accessibility
+     5. Photos
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. SETTINGS - everything meant to be customized
+   ===================================================================== */
 :root {
+    /* Colors */
     --s-bg: #000;
     --s-surface: #1c1c1e;
     --s-surface-raised: #2c2c2e;
     --s-text: #f5f5f7;
     --s-text-2: rgba(235, 235, 245, .68);
-    --s-accent: #fff;
-    --s-on-accent: #000;
-    --s-link: #4aa3ff;
-    --s-positive: #30d158;
+    --s-accent: #fff;                      /* buttons, active item */
+    --s-on-accent: #000;                   /* text on the accent color */
+    --s-link: #4aa3ff;                     /* active field, selection */
+    --s-positive: #30d158;                 /* switches */
 
+    /* Frosted glass. On a slow device, set --s-blur to 0px */
     --s-blur: 28px;
     --s-glass: rgba(44, 44, 48, .58);
     --s-glass-strong: rgba(30, 30, 33, .82);
     --s-hairline: rgba(255, 255, 255, .13);
 
-    --s-radius-photo: 12px;
-    --s-photo-gap: 3px;
+    /* Rounded corners */
+    --s-radius-photo: 12px;                /* 0px: square corners */
+    --s-photo-gap: 3px;                    /* extra space around photos */
     --s-radius-card: 12px;
     --s-radius-panel: 20px;
 
-    --s-name: "Immich";
+    --s-name: "Immich";                    /* name shown at the top left */
 
+    /* Background glow. To use a photo from the library, replace "none" with
+       url("/api/assets/PHOTO_ID/thumbnail?size=preview")
+       (the ID is at the end of the address when the photo is open) */
     --s-backdrop: none;
     --s-backdrop-blur: 70px;
-    --s-backdrop-dim: .45;
+    --s-backdrop-dim: .45;                 /* 0: vivid image. 1: fully black */
 
-    --s-photo-zoom: 1.04;
+    --s-photo-zoom: 1.04;                  /* zoom on hover. 1: none */
 
     --s-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
         "Inter", "Segoe UI Variable Display", "Segoe UI", Roboto, "Noto Sans", sans-serif;
     --s-easing: cubic-bezier(.22, .8, .24, 1);
 }
 
+
+/* =====================================================================
+   2. IMMICH COLORS - blue becomes white, grays become neutral
+   ===================================================================== */
 html.dark,
 html.dark .dark {
     --immich-ui-light: var(--s-bg);
@@ -76,11 +109,16 @@ html.dark .dark {
     --font-sans: var(--s-font);
 }
 
+
+/* =====================================================================
+   3. BASE
+   ===================================================================== */
 html.dark {
     background-color: var(--s-bg);
     letter-spacing: -.008em;
 }
 
+/* Glow behind the whole interface */
 .dark body {
     background-color: transparent;
     isolation: isolate;
@@ -113,11 +151,16 @@ html.dark {
     background: rgba(255, 255, 255, .28);
 }
 
+
+/* =====================================================================
+   4. TOP BAR AND SIDEBAR
+   ===================================================================== */
 .dark #dashboard-navbar > div,
 .dark header:has(> #dashboard-navbar) {
     border-color: transparent;
 }
 
+/* The name replaces the colored logo */
 .dark #dashboard-navbar a[data-sveltekit-preload-data] > * {
     display: none;
 }
@@ -129,6 +172,7 @@ html.dark {
     letter-spacing: -.03em;
 }
 
+/* Compact centered search, wider when open */
 .dark #dashboard-navbar div:has(> div > [role="search"]) {
     max-width: 400px;
     margin-inline: auto;
@@ -159,6 +203,8 @@ html.dark {
     box-shadow: 0 24px 70px rgba(0, 0, 0, .6);
 }
 
+/* Right-hand buttons grouped in a capsule. No blur or "position" here:
+   they would shift the panels that open */
 .dark #dashboard-navbar > div > div > section {
     flex: 0 0 auto;
     width: auto;
@@ -169,6 +215,7 @@ html.dark {
     box-shadow: inset 0 0 0 .5px var(--s-hairline);
 }
 
+/* Sidebar rows: compact, white for the current page */
 .dark a.rounded-e-full {
     margin-inline-start: 22px;
     padding-block: 8px;
@@ -190,6 +237,7 @@ html.dark {
     font-weight: 600;
 }
 
+/* "Albums" arrow, in the margin */
 .dark button:has(+ a.rounded-e-full) {
     margin-inline-start: 6px;
 }
@@ -212,6 +260,7 @@ html.dark {
     font-weight: 600;
 }
 
+/* On phones: name next to the menu, capsule on the right */
 @media (max-width: 849.98px) {
     .dark #dashboard-navbar > div {
         grid-template-columns: auto minmax(0, 1fr);
@@ -236,6 +285,7 @@ html.dark {
     }
 }
 
+/* On desktop, the sidebar and the name share a floating panel */
 @media (min-width: 850px) {
     .dark body:has(#dashboard-navbar, #sidebar)::before {
         content: "";
@@ -274,12 +324,14 @@ html.dark {
         background-color: transparent;
     }
 
+    /* The selection bar lines up with the photos, not the sidebar */
     body:has(#sidebar):not(:has(#dashboard-navbar)) [data-testid="control-bar"] {
         inset-inline-start: 16rem;
         width: calc(100% - 16rem);
     }
 }
 
+/* Large page title */
 .dark main > .border-b {
     border-color: transparent;
 }
@@ -301,6 +353,7 @@ html.dark {
     letter-spacing: -.025em;
 }
 
+/* Sidebar opened over the page, on phones */
 .dark #sidebar.shadow-2xl {
     border-color: var(--s-hairline);
     background-color: var(--s-glass-strong);
@@ -308,6 +361,11 @@ html.dark {
     backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
 }
 
+
+/* =====================================================================
+   5. PHOTOS
+   ===================================================================== */
+/* Separate rounded thumbnails instead of a tight mosaic */
 .dark [data-asset] {
     clip-path: inset(var(--s-photo-gap) round var(--s-radius-photo));
 }
@@ -316,6 +374,7 @@ html.dark {
     overflow: hidden;
 }
 
+/* Days as large headings */
 .dark [data-testid="timeline-day"] > div:first-child {
     padding-inline-start: 4px;
     font-size: 19px;
@@ -327,6 +386,7 @@ html.dark {
     transition: transform .42s var(--s-easing);
 }
 
+/* Selected photo: blue frame and blue check mark */
 .dark [data-asset][data-selected] {
     background-color: rgba(74, 163, 255, .28);
     background-color: color-mix(in srgb, var(--s-link) 28%, #000);
@@ -344,6 +404,7 @@ html.dark {
     color: var(--s-link);
 }
 
+/* Glass selection bar, above the photos */
 .dark [data-testid="control-bar"] > nav {
     background-color: var(--s-glass-strong);
     -webkit-backdrop-filter: blur(var(--s-blur)) saturate(170%);
@@ -351,6 +412,7 @@ html.dark {
     box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 8px 30px rgba(0, 0, 0, .4);
 }
 
+/* Date shown along the timeline scrubber */
 .dark [data-id="scrubber"] #time-label.truncate,
 .dark [data-id="scrubber"] p.truncate {
     padding: 4px 12px;
@@ -360,6 +422,10 @@ html.dark {
     opacity: 1;
 }
 
+
+/* =====================================================================
+   6. ALBUMS AND CARDS
+   ===================================================================== */
 .dark [data-testid="album-card"],
 .dark [data-testid="album-card"]:hover {
     border-color: transparent;
@@ -372,6 +438,7 @@ html.dark {
     transition: transform .42s var(--s-easing), box-shadow .42s var(--s-easing);
 }
 
+/* The text stays above the cover's shadow */
 .dark [data-testid="album-card"] > .mt-4 {
     position: relative;
 }
@@ -395,15 +462,22 @@ html.dark {
     }
 }
 
+
+/* =====================================================================
+   7. BUTTONS, FIELDS, SWITCHES
+   ===================================================================== */
 .dark [data-button-root].bg-primary,
 .dark a.bg-primary {
     font-weight: 600;
 }
 
+/* Capsule text buttons. 22px rather than 99px: a button that wraps onto
+   several lines must not become a circle */
 .dark [data-button-root]:is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-full):not(.w-6, .w-8, .w-10, .w-12, .w-14) {
     border-radius: 22px;
 }
 
+/* Gray secondary buttons: only the main button stays white */
 .dark [data-button-root].bg-dark,
 .dark a.bg-dark.text-light {
     background-color: #3a3a3c;
@@ -415,6 +489,7 @@ html.dark {
     background-color: #4a4a4d;
 }
 
+/* Bottom of the settings: buttons wrap on phones */
 .dark .mt-8.flex.justify-between:has(> .left) {
     flex-wrap: wrap;
 }
@@ -427,6 +502,7 @@ html.dark {
     white-space: nowrap;
 }
 
+/* Fields */
 .dark :is(.bg-gray-100, .immich-form-input):has(> input, > textarea),
 .dark :is(input, textarea).immich-form-input {
     border-radius: var(--s-radius-card);
@@ -440,6 +516,7 @@ html.dark {
     --tw-ring-color: var(--s-link);
 }
 
+/* Green switches */
 .dark [data-switch-root][data-state="checked"]:not([data-disabled]) {
     background-color: var(--s-positive);
 }
@@ -448,12 +525,17 @@ html.dark {
     background-color: #fff;
 }
 
+/* Settings sections: solid cards */
 .dark .rounded-2xl:has(> button[aria-expanded]) {
     border-color: transparent;
     border-radius: var(--s-radius-panel);
     background-color: var(--s-surface);
 }
 
+
+/* =====================================================================
+   8. MENUS AND DIALOGS
+   ===================================================================== */
 .dark #account-info-panel,
 .dark #notification-panel,
 .dark [data-dropdown-menu-content],
@@ -479,6 +561,8 @@ html.dark {
     background-color: rgba(255, 255, 255, .12);
 }
 
+/* This menu opens above the photos, where blur has no effect: opaque
+   background and light text */
 .dark div:has(> ul[role="menu"]) {
     background-color: var(--s-surface);
 }
@@ -496,6 +580,7 @@ html.dark {
     background-color: rgba(255, 255, 255, .12);
 }
 
+/* Account panel */
 .dark #account-info-panel > .rounded-t-3xl,
 .dark #account-info-panel > .mb-4 > a {
     background-color: transparent;
@@ -522,6 +607,7 @@ html.dark {
     border-color: rgba(255, 255, 255, .1);
 }
 
+/* Keys in the keyboard shortcut help */
 .dark kbd,
 .dark [data-dialog-content] p[class*="bg-immich-primary"] {
     border-color: transparent;
@@ -529,6 +615,7 @@ html.dark {
     color: var(--s-text);
 }
 
+/* Dialogs */
 .dark [data-dialog-overlay] {
     background-color: rgba(0, 0, 0, .55);
 }
@@ -541,11 +628,20 @@ html.dark {
     box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 24px 70px rgba(0, 0, 0, .6);
 }
 
+
+/* =====================================================================
+   9. PHOTO VIEWER
+   ===================================================================== */
 .dark #immich-asset-viewer [data-testid="detail-panel"] {
     border-color: var(--s-hairline);
     background-color: #121214;
 }
 
+
+/* =====================================================================
+   10. SIGN-IN AND ACCESSIBILITY
+   ===================================================================== */
+/* Immich's blurred logo acts as a glow behind the glass card */
 .dark section.isolate.min-h-dvh > .shadow-sm {
     border-color: transparent;
     border-radius: 26px;
@@ -559,6 +655,7 @@ html.dark {
     background-color: transparent;
 }
 
+/* "or" between the buttons: no black box, placed on the line */
 .dark section.isolate.min-h-dvh hr + span {
     border-radius: 99px;
     background-color: var(--s-surface-raised);

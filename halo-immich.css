@@ -1,0 +1,678 @@
+/* =====================================================================
+   HALO for Immich 2.1
+   Tested with the Immich 4.0.1 web interface. No external fonts or images.
+
+   Installation: Administration > Settings > Theme Settings > Custom CSS.
+                 Paste this WHOLE file, save, then reload with
+                 Ctrl+Shift+R.
+   The theme applies to Immich's dark mode. Light mode keeps its original
+   look, and the mobile app does not use this CSS.
+
+   CONTENTS
+     1. Settings              6. Albums and cards
+     2. Immich colors         7. Buttons, fields, switches
+     3. Base                  8. Menus and dialogs
+     4. Top bar               9. Photo viewer
+        and sidebar          10. Sign-in and accessibility
+     5. Photos
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. SETTINGS - everything meant to be customized
+   ===================================================================== */
+:root {
+    /* Colors */
+    --s-bg: #000;
+    --s-surface: #1c1c1e;
+    --s-surface-raised: #2c2c2e;
+    --s-text: #f5f5f7;
+    --s-text-2: rgba(235, 235, 245, .68);
+    --s-accent: #fff;                      /* buttons, active item */
+    --s-on-accent: #000;                   /* text on the accent color */
+    --s-link: #4aa3ff;                     /* active field, selection */
+    --s-positive: #30d158;                 /* switches */
+
+    /* Frosted glass. On a slow device, set --s-blur to 0px */
+    --s-blur: 28px;
+    --s-glass: rgba(44, 44, 48, .58);
+    --s-glass-strong: rgba(30, 30, 33, .82);
+    --s-hairline: rgba(255, 255, 255, .13);
+
+    /* Rounded corners */
+    --s-radius-photo: 12px;                /* 0px: square corners */
+    --s-photo-gap: 3px;                    /* extra space around photos */
+    --s-radius-card: 12px;
+    --s-radius-panel: 20px;
+
+    --s-name: "Immich";                    /* name shown at the top left */
+
+    /* Background glow. To use a photo from the library, replace "none" with
+       url("/api/assets/PHOTO_ID/thumbnail?size=preview")
+       (the ID is at the end of the address when the photo is open) */
+    --s-backdrop: none;
+    --s-backdrop-blur: 70px;
+    --s-backdrop-dim: .45;                 /* 0: vivid image. 1: fully black */
+
+    --s-photo-zoom: 1.04;                  /* zoom on hover. 1: none */
+
+    --s-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "Inter", "Segoe UI Variable Display", "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --s-easing: cubic-bezier(.22, .8, .24, 1);
+}
+
+
+/* =====================================================================
+   2. IMMICH COLORS - blue becomes white, grays become neutral
+   ===================================================================== */
+html.dark,
+html.dark .dark {
+    --immich-ui-light: var(--s-bg);
+    --immich-ui-dark: var(--s-text);
+    --immich-ui-muted: var(--s-text-2);
+    --immich-ui-gray: var(--s-surface);
+    --immich-ui-default-border: rgba(255, 255, 255, .1);
+
+    --immich-ui-light-50: #121214;
+    --immich-ui-light-100: var(--s-surface);
+    --immich-ui-light-200: var(--s-surface-raised);
+    --immich-ui-light-300: #3a3a3c;
+    --immich-ui-light-400: #55555a;
+    --immich-ui-light-500: #7c7c82;
+    --immich-ui-light-600: #a1a1a8;
+
+    --immich-ui-primary-50: #161618;
+    --immich-ui-primary-100: #242426;
+    --immich-ui-primary-200: #3a3a3c;
+    --immich-ui-primary-300: #55555a;
+    --immich-ui-primary-400: #8e8e93;
+    --immich-ui-primary-500: var(--s-accent);
+    --immich-ui-primary-600: #f2f2f4;
+    --immich-ui-primary-700: #f5f5f7;
+    --immich-ui-primary-800: #f8f8fa;
+    --immich-ui-primary-900: #fbfbfc;
+    --immich-ui-primary-950: #fff;
+
+    --immich-dark-primary: 255 255 255;
+    --immich-dark-bg: 0 0 0;
+    --immich-dark-fg: 245 245 247;
+    --immich-dark-gray: 28 28 30;
+
+    --color-gray-300: #d1d1d6;
+    --color-gray-400: #aeaeb2;
+    --color-gray-500: #8e8e93;
+    --color-gray-600: #7c7c82;
+    --color-gray-700: #3a3a3c;
+    --color-gray-800: var(--s-surface-raised);
+    --color-gray-900: var(--s-surface);
+
+    --font-sans: var(--s-font);
+}
+
+
+/* =====================================================================
+   3. BASE
+   ===================================================================== */
+html.dark {
+    background-color: var(--s-bg);
+    letter-spacing: -.008em;
+}
+
+/* Glow behind the whole interface */
+.dark body {
+    background-color: transparent;
+    isolation: isolate;
+}
+
+.dark body::after {
+    content: "";
+    position: fixed;
+    inset: calc(var(--s-backdrop-blur) * -2);
+    z-index: -2;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(0, 0, 0, var(--s-backdrop-dim)), rgba(0, 0, 0, var(--s-backdrop-dim))),
+        var(--s-backdrop) center / cover no-repeat,
+        radial-gradient(60% 55% at 12% 8%, #4b3f86, transparent 70%),
+        radial-gradient(55% 60% at 95% 100%, #7a3550, transparent 70%),
+        var(--s-bg);
+    filter: blur(var(--s-backdrop-blur));
+}
+
+.dark body.asset-viewer-open {
+    background-color: #000;
+}
+
+.dark :is(h1, h2, h3) {
+    letter-spacing: -.018em;
+}
+
+.dark ::selection {
+    background: rgba(255, 255, 255, .28);
+}
+
+
+/* =====================================================================
+   4. TOP BAR AND SIDEBAR
+   ===================================================================== */
+.dark #dashboard-navbar > div,
+.dark header:has(> #dashboard-navbar) {
+    border-color: transparent;
+}
+
+/* The name replaces the colored logo */
+.dark #dashboard-navbar a[data-sveltekit-preload-data] > * {
+    display: none;
+}
+
+.dark #dashboard-navbar a[data-sveltekit-preload-data]::before {
+    content: var(--s-name);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.03em;
+}
+
+/* Compact centered search, wider when open */
+.dark #dashboard-navbar div:has(> div > [role="search"]) {
+    max-width: 400px;
+    margin-inline: auto;
+    transition: max-width .42s var(--s-easing);
+}
+
+.dark #dashboard-navbar div:has(> div > [role="search"] [aria-expanded="true"]) {
+    max-width: 760px;
+}
+
+.dark #main-search-bar {
+    padding-block: 11px;
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, .1);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline);
+}
+
+.dark #main-search-bar:hover {
+    background-color: rgba(255, 255, 255, .14);
+}
+
+.dark #main-search-bar[aria-expanded="true"],
+.dark [role="search"] [role="listbox"] > .absolute {
+    background-color: var(--s-surface);
+}
+
+.dark [role="search"] [role="listbox"] > .absolute {
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .6);
+}
+
+/* Right-hand buttons grouped in a capsule. No blur or "position" here:
+   they would shift the panels that open */
+.dark #dashboard-navbar > div > div > section {
+    flex: 0 0 auto;
+    width: auto;
+    margin-inline-start: auto;
+    padding: 3px 5px;
+    border-radius: 99px;
+    background-color: var(--s-glass);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline);
+}
+
+/* Sidebar rows: compact, white for the current page */
+.dark a.rounded-e-full {
+    margin-inline-start: 22px;
+    padding-block: 8px;
+    padding-inline-start: 12px;
+    border-radius: 10px;
+}
+
+.dark a.rounded-e-full:hover {
+    background-color: rgba(255, 255, 255, .1);
+    color: var(--s-text);
+}
+
+.dark a.rounded-e-full[aria-current="page"] {
+    background-color: var(--s-accent);
+    color: var(--s-on-accent);
+}
+
+.dark a.rounded-e-full[aria-current="page"] span {
+    font-weight: 600;
+}
+
+/* "Albums" arrow, in the margin */
+.dark button:has(+ a.rounded-e-full) {
+    margin-inline-start: 6px;
+}
+
+.dark #sidebar {
+    background-color: transparent;
+}
+
+.dark #sidebar > div {
+    padding-inline-end: 22px;
+}
+
+.dark #sidebar .ps-6 {
+    padding: 18px 0 6px 34px;
+    color: var(--s-text-2);
+    font-weight: 600;
+}
+
+.dark #sidebar .ps-6 * {
+    font-weight: 600;
+}
+
+/* On phones: name next to the menu, capsule on the right */
+@media (max-width: 849.98px) {
+    .dark #dashboard-navbar > div {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .dark #dashboard-navbar > div > div:first-of-type {
+        margin-inline: 8px 0;
+    }
+
+    .dark #dashboard-navbar > div > div:last-child {
+        padding-inline-end: 12px;
+    }
+
+    .dark #dashboard-navbar a[data-sveltekit-preload-data]::before {
+        font-size: 22px;
+    }
+
+    .dark #account-info-panel,
+    .dark #notification-panel {
+        inset-inline: auto 12px;
+        width: min(360px, calc(100vw - 24px));
+    }
+}
+
+/* On desktop, the sidebar and the name share a floating panel */
+@media (min-width: 850px) {
+    .dark body:has(#dashboard-navbar, #sidebar)::before {
+        content: "";
+        position: fixed;
+        inset: 10px auto 10px 10px;
+        z-index: -1;
+        width: 236px;
+        border-radius: var(--s-radius-panel);
+        background-color: rgba(255, 255, 255, .065);
+        box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 20px 60px rgba(0, 0, 0, .35);
+        pointer-events: none;
+    }
+
+    .dark #dashboard-navbar a[data-sveltekit-preload-data] {
+        margin-inline-start: 18px;
+    }
+
+    .dark #sidebar {
+        margin-block-end: 10px;
+        padding-block-start: 4px;
+    }
+
+    .dark .bg-light.absolute.shrink-0:has(a.rounded-e-full) {
+        margin-block-end: 10px;
+        background-color: transparent;
+    }
+
+    .dark .bg-light.absolute.shrink-0:has(a.rounded-e-full) .pt-8 {
+        padding-block-start: 4px;
+        padding-inline-end: 22px;
+    }
+
+    .dark .bg-light-100:has([data-meter-root]),
+    .dark #sidebar .bg-light-100,
+    .dark .bg-light.absolute.shrink-0 .bg-light-100 {
+        background-color: transparent;
+    }
+
+    /* The selection bar lines up with the photos, not the sidebar */
+    body:has(#sidebar):not(:has(#dashboard-navbar)) [data-testid="control-bar"] {
+        inset-inline-start: 16rem;
+        width: calc(100% - 16rem);
+    }
+}
+
+/* Large page title */
+.dark main > .border-b {
+    border-color: transparent;
+}
+
+.dark main > .border-b [tabindex="-1"].outline-none {
+    padding-inline-start: 6px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+.dark .h-16.border-b:has(> nav.flex-wrap) {
+    border-color: transparent;
+}
+
+.dark .h-16.border-b > nav.flex-wrap {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+/* Sidebar opened over the page, on phones */
+.dark #sidebar.shadow-2xl {
+    border-color: var(--s-hairline);
+    background-color: var(--s-glass-strong);
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+}
+
+
+/* =====================================================================
+   5. PHOTOS
+   ===================================================================== */
+/* Separate rounded thumbnails instead of a tight mosaic */
+.dark [data-asset] {
+    clip-path: inset(var(--s-photo-gap) round var(--s-radius-photo));
+}
+
+.dark [data-asset] > .group > .absolute:first-child {
+    overflow: hidden;
+}
+
+/* Days as large headings */
+.dark [data-testid="timeline-day"] > div:first-child {
+    padding-inline-start: 4px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.dark [data-asset] img {
+    transition: transform .42s var(--s-easing);
+}
+
+/* Selected photo: blue frame and blue check mark */
+.dark [data-asset][data-selected] {
+    background-color: rgba(74, 163, 255, .28);
+    background-color: color-mix(in srgb, var(--s-link) 28%, #000);
+}
+
+.dark [data-asset][data-selected] > .group > .absolute:first-child {
+    border-radius: var(--s-radius-card);
+}
+
+.dark [data-asset][data-selected] [role="checkbox"] > div {
+    background-color: #fff;
+}
+
+.dark [data-asset][data-selected] [role="checkbox"] svg {
+    color: var(--s-link);
+}
+
+/* Glass selection bar, above the photos */
+.dark [data-testid="control-bar"] > nav {
+    background-color: var(--s-glass-strong);
+    -webkit-backdrop-filter: blur(var(--s-blur)) saturate(170%);
+    backdrop-filter: blur(var(--s-blur)) saturate(170%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 8px 30px rgba(0, 0, 0, .4);
+}
+
+/* Date shown along the timeline scrubber */
+.dark [data-id="scrubber"] #time-label.truncate,
+.dark [data-id="scrubber"] p.truncate {
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 99px;
+    background-color: var(--s-surface-raised);
+    opacity: 1;
+}
+
+
+/* =====================================================================
+   6. ALBUMS AND CARDS
+   ===================================================================== */
+.dark [data-testid="album-card"],
+.dark [data-testid="album-card"]:hover {
+    border-color: transparent;
+    background-color: transparent;
+}
+
+.dark [data-testid="album-card"] img {
+    border-radius: var(--s-radius-card);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .34);
+    transition: transform .42s var(--s-easing), box-shadow .42s var(--s-easing);
+}
+
+/* The text stays above the cover's shadow */
+.dark [data-testid="album-card"] > .mt-4 {
+    position: relative;
+}
+
+.dark [data-testid="album-name"] {
+    letter-spacing: -.01em;
+}
+
+.dark [data-testid="album-details"] {
+    color: var(--s-text-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dark [data-asset]:not([data-selected]):hover img {
+        transform: scale(var(--s-photo-zoom));
+    }
+
+    .dark [data-testid="album-card"]:hover img {
+        transform: scale(1.05);
+        box-shadow: 0 22px 46px rgba(0, 0, 0, .58);
+    }
+}
+
+
+/* =====================================================================
+   7. BUTTONS, FIELDS, SWITCHES
+   ===================================================================== */
+.dark [data-button-root].bg-primary,
+.dark a.bg-primary {
+    font-weight: 600;
+}
+
+/* Capsule text buttons. 22px rather than 99px: a button that wraps onto
+   several lines must not become a circle */
+.dark [data-button-root]:is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-full):not(.w-6, .w-8, .w-10, .w-12, .w-14) {
+    border-radius: 22px;
+}
+
+/* Gray secondary buttons: only the main button stays white */
+.dark [data-button-root].bg-dark,
+.dark a.bg-dark.text-light {
+    background-color: #3a3a3c;
+    color: var(--s-text);
+}
+
+.dark [data-button-root].bg-dark:hover,
+.dark a.bg-dark.text-light:hover {
+    background-color: #4a4a4d;
+}
+
+/* Bottom of the settings: buttons wrap on phones */
+.dark .mt-8.flex.justify-between:has(> .left) {
+    flex-wrap: wrap;
+}
+
+.dark .mt-8.flex.justify-between:has(> .left) > div:last-child {
+    margin-inline-start: auto;
+}
+
+.dark .mt-8.flex.justify-between:has(> .left) [data-button-root] {
+    white-space: nowrap;
+}
+
+/* Fields */
+.dark :is(.bg-gray-100, .immich-form-input):has(> input, > textarea),
+.dark :is(input, textarea).immich-form-input {
+    border-radius: var(--s-radius-card);
+    background-color: rgba(255, 255, 255, .1);
+    --tw-ring-color: transparent;
+}
+
+.dark :is(.bg-gray-100, .immich-form-input):has(> input, > textarea):focus-within,
+.dark :is(input, textarea).immich-form-input:focus {
+    background-color: rgba(255, 255, 255, .14);
+    --tw-ring-color: var(--s-link);
+}
+
+/* Green switches */
+.dark [data-switch-root][data-state="checked"]:not([data-disabled]) {
+    background-color: var(--s-positive);
+}
+
+.dark [data-switch-root][data-state="checked"]:not([data-disabled]) [data-switch-thumb] {
+    background-color: #fff;
+}
+
+/* Settings sections: solid cards */
+.dark .rounded-2xl:has(> button[aria-expanded]) {
+    border-color: transparent;
+    border-radius: var(--s-radius-panel);
+    background-color: var(--s-surface);
+}
+
+
+/* =====================================================================
+   8. MENUS AND DIALOGS
+   ===================================================================== */
+.dark #account-info-panel,
+.dark #notification-panel,
+.dark [data-dropdown-menu-content],
+.dark div:has(> ul[role="menu"]) {
+    border: 0;
+    border-radius: var(--s-radius-panel);
+    background-color: var(--s-glass-strong);
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 16px 44px rgba(0, 0, 0, .5);
+}
+
+.dark [data-dropdown-menu-content] {
+    padding-block: 6px;
+}
+
+.dark [data-dropdown-menu-item] {
+    margin-inline: 6px;
+    border-radius: 14px;
+}
+
+.dark [data-dropdown-menu-item][data-highlighted] {
+    background-color: rgba(255, 255, 255, .12);
+}
+
+/* This menu opens above the photos, where blur has no effect: opaque
+   background and light text */
+.dark div:has(> ul[role="menu"]) {
+    background-color: var(--s-surface);
+}
+
+.dark ul[role="menu"] [role="menuitem"] {
+    background-color: transparent;
+}
+
+.dark ul[role="menu"] [role="menuitem"]:is(.text-immich-fg, .text-black) {
+    color: var(--s-text);
+}
+
+.dark ul[role="menu"] [role="menuitem"]:hover,
+.dark ul[role="menu"] [role="menuitem"].bg-slate-300 {
+    background-color: rgba(255, 255, 255, .12);
+}
+
+/* Account panel */
+.dark #account-info-panel > .rounded-t-3xl,
+.dark #account-info-panel > .mb-4 > a {
+    background-color: transparent;
+}
+
+.dark #account-info-panel > .rounded-t-3xl a {
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, .13);
+}
+
+.dark #account-info-panel > .rounded-t-3xl a:hover {
+    background-color: rgba(255, 255, 255, .22);
+}
+
+.dark #account-info-panel > .mb-4 > a {
+    border-radius: 99px;
+}
+
+.dark #account-info-panel > .mb-4 > a:hover {
+    background-color: rgba(255, 255, 255, .1);
+}
+
+.dark #notification-panel hr {
+    border-color: rgba(255, 255, 255, .1);
+}
+
+/* Keys in the keyboard shortcut help */
+.dark kbd,
+.dark [data-dialog-content] p[class*="bg-immich-primary"] {
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, .13);
+    color: var(--s-text);
+}
+
+/* Dialogs */
+.dark [data-dialog-overlay] {
+    background-color: rgba(0, 0, 0, .55);
+}
+
+.dark [data-dialog-content] .shadow-sm.border {
+    border-color: transparent;
+    background-color: var(--s-glass-strong);
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 24px 70px rgba(0, 0, 0, .6);
+}
+
+
+/* =====================================================================
+   9. PHOTO VIEWER
+   ===================================================================== */
+.dark #immich-asset-viewer [data-testid="detail-panel"] {
+    border-color: var(--s-hairline);
+    background-color: #121214;
+}
+
+
+/* =====================================================================
+   10. SIGN-IN AND ACCESSIBILITY
+   ===================================================================== */
+/* Immich's blurred logo acts as a glow behind the glass card */
+.dark section.isolate.min-h-dvh > .shadow-sm {
+    border-color: transparent;
+    border-radius: 26px;
+    background-color: var(--s-glass);
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(170%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(170%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 30px 80px rgba(0, 0, 0, .5);
+}
+
+.dark section.isolate.min-h-dvh > .shadow-sm > div {
+    background-color: transparent;
+}
+
+/* "or" between the buttons: no black box, placed on the line */
+.dark section.isolate.min-h-dvh hr + span {
+    border-radius: 99px;
+    background-color: var(--s-surface-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dark [data-asset] img,
+    .dark [data-testid="album-card"] img {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --s-blur: 0px;
+        --s-glass: #2a2a2d;
+        --s-glass-strong: #1e1e21;
+    }
+}

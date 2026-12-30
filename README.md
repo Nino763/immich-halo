@@ -1,8 +1,8 @@
-# Séance for Immich
+<img src="logo.png" width="96" alt="Halo logo">
+
+# Halo for Immich
 
 A cinematic dark theme for the Immich web interface, with a floating frosted-glass sidebar, spaced rounded photos and a compact search bar. Pure CSS, with no external fonts or images.
-
-*Séance* is French for a film screening.
 
 ![Theme preview](preview.png)
 
@@ -13,7 +13,7 @@ A cinematic dark theme for the Immich web interface, with a floating frosted-gla
 ### Option 1: paste the file
 
 1. Open **Administration > Settings > Theme Settings > Custom CSS**.
-2. Paste the whole content of `seance-immich.css`.
+2. Paste the whole content of `halo-immich.css`.
 3. Save, then reload the page.
 
 ### Option 2: load it from GitHub
@@ -33,7 +33,7 @@ Immich 4 blocks external stylesheets by default, so it needs a policy file first
 3. Replace the custom CSS with this line, at the very top:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/Nino763/immich-seance@main/seance-immich.css");
+   @import url("https://cdn.jsdelivr.net/gh/Nino763/immich-seance@main/halo-immich.css");
    ```
 
 After an Immich update, compare the file with the new default policy.
@@ -68,6 +68,7 @@ To use a photo from the library as the background, open it in Immich and copy th
 
 ## Compatibility
 
+- `seance-immich.css` is the former name of this theme. It still works but no longer receives updates.
 - Tested with the Immich 4.0.1 web interface in Chromium.
 - Applies to dark mode only. Light mode is unchanged.
 - Has no effect on the Immich mobile app.

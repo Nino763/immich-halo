@@ -33,7 +33,7 @@ Immich 4 blocks external stylesheets by default, so it needs a policy file first
 3. Replace the custom CSS with this line, at the very top:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/Nino763/immich-seance@main/halo-immich.css");
+   @import url("https://cdn.jsdelivr.net/gh/Nino763/immich-halo@main/halo-immich.css");
    ```
 
 After an Immich update, compare the file with the new default policy.
@@ -68,7 +68,6 @@ To use a photo from the library as the background, open it in Immich and copy th
 
 ## Compatibility
 
-- `seance-immich.css` is the former name of this theme. It still works but no longer receives updates.
 - Tested with the Immich 4.0.1 web interface in Chromium.
 - Applies to dark mode only. Light mode is unchanged.
 - Has no effect on the Immich mobile app.
